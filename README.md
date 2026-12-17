@@ -1,4 +1,4 @@
-# shaeantoine.io
+# shae.world
 
 My personal website, **One Line**: my stories in my own handwriting, with a
 single ink line drawing itself behind them as you scroll, which turns out at the
@@ -29,6 +29,8 @@ npm test           # vitest
 line/
 ├── index.html          the page: just the loading veil; main.js builds the rest
 ├── public/fonts/       Shae Hand, a font traced from photos of my handwriting
+├── public/             also the icons and the link-preview image (og-image.png), drawn from the portrait and
+│                       Shae Hand by share-images.mjs (kept outside the repo, with the test harness)
 └── src/
     ├── main.js         builds the page, measures it, draws each frame on scroll, the address bar, the final screen's thread
     ├── stories.js      the stories, in order, and what each card shows
