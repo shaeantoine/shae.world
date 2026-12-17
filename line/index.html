@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shae McKenna</title>
+    <!-- Inter sets the loading veil's name; everything else is Shae Hand
+         (self-hosted, declared in src/style.css). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap">
+</head>
+<body>
+    <div id="loading-veil" class="loading-veil">
+        <div class="loading-veil-inner">
+            <span class="loading-veil-name">Shae McKenna</span>
+            <div class="loading-veil-track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="loading-veil-bar" class="loading-veil-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- One Line: builds the page around the veil, then lifts it. -->
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

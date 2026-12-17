@@ -2,5 +2,5 @@ services:
   - type: web
     name: shaeantoine.io
     env: static
-    buildCommand: cd desk && npm ci && npm run build
-    staticPublishPath: desk/dist
+    buildCommand: cd line && npm ci && npm run build
+    staticPublishPath: line/dist

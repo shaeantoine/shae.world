@@ -1,12 +1,7 @@
 node_modules/
 
-# Unprocessed desk assets (the scripts in desk/scripts turn these into desk/assets)
-desk/art-src
-desk/models-src
-desk/textures-src
-
 # Vite's cache
-desk/.vite
+line/.vite
 
 # Mac files
 .DS_Store
