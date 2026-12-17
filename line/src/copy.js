@@ -25,51 +25,51 @@ export const LINE_COPY = Object.freeze({
     stories: Object.freeze({
         // Shae's own words (2026-11-26).
         amazon: Object.freeze({
-            prose: 'My first corporate job was working at Amazon. I was interning to help the retail team sell more toys. I rocked up on my first day in a full suit. I quickly realized that was not the done thing. But I ended up loving it.',
-            meta: meta('Growth intern', 'Dec 2022 – Feb 2023'), // works/work.js amazon
-            alt: 'A mirror selfie in a lift: Shae in a full suit and tie, a lanyard round their neck.'
+            prose: 'My first corporate job was at Amazon. I was intern helping the retail team sell more toys. I rocked up on my first day in a full suit. I quickly realized that was not the done thing. But I ended up loving it.',
+            meta: meta('Growth Intern', 'Dec 2022 – Feb 2023'), // works/work.js amazon
+            alt: 'A mirror selfie in a lift: Shae in a full suit and tie, a lanyard round my neck.'
         }),
         // Shae's own account (2026-11-27), rewritten at their request the same day: "as though a great
         // writer like Dostoyevsky could have written it (without making it too pompous)". Same facts.
         'apple-intern': Object.freeze({
-            prose: 'I joined Apple as a software engineering intern. I wasn’t a computer science student, and I was petrified. For the first couple of weeks I waited, every day, to be found out. And yet, somewhere in the middle of all that fear, I fell in love with making things. The freedom I was given was the hardest part, and it was also what opened my eyes to a career in technology.',
-            meta: meta(null, 'Feb – Aug 2023'), // the role is in the paragraph
-            alt: 'Shae’s first day: a thumbs-up from a desk chair, in front of a monitor and a laptop.'
+            prose: 'I then joined Apple within an engineering team. I didn’t study engineering and felt imposter syndrome almost immidiately. I had to scramble pretty quickly to get up to speed. I was given a lot of freedom to find my own project and rather naïevly I picked a very ambitious project. I loved the pressure and couldn’t wait to return.',
+            meta: meta('Software Engineer Intern', 'Feb – Aug 2023'), // the role is in the paragraph
+            alt: 'My first day at Apple: a thumbs-up from a desk chair, in front of a monitor and a laptop.'
         }),
         // Shae's notes (2026-11-27), rewritten the same way ("presenting" only once); the photo's own
         // banner ("AI Accelerator Program 2023").
         trophy: Object.freeze({
-            prose: 'In 2023 I took part in the hackathon at SafetyCulture’s AI Accelerator Program. The task was to find a problem and build something for it before time ran out, and I have rarely been so happy to be in such a hurry. Then I stood in front of the entire company to show it, and that was the sweetest part of all.',
-            meta: null,
+            prose: 'After Apple I signed up for SafetyCulture’s AI Accelerator Program. It was a cross between a hackathon and an internship. Within a month each team had to find a real business problem and build a technical solution for it. I met some amazing people during that month and absolutely loved being involved in the startup scene. Our team ended up winning after doing a full presentation to the entire company.',
+            meta: meta('Safety Culture Accelerator', 'Sept - Oct 2023'),
             alt: 'The hackathon champions on stage in hi-vis vests, under a screen reading “AI Accelerator Program 2023”.'
         }),
         // Shae's notes (2026-11-27); works/work.js deloitte ("my third internship").
         deloitte: Object.freeze({
-            prose: 'Deloitte was my third internship, and the most intense. It’s where I learned what hard work really is: work under constant pressure. I also got to use GANs for the first time, which was awesome.',
+            prose: 'Deloitte was my third internship and probably the most intense. I thought it’d be the least technical but I had exposure to some incredible technical mentors including multiple math PhDs. With then I got to work with GANs for the first time while balancing multiple projects for Australia’s largest corporates.',
             meta: meta('Quantitative analyst intern', 'Dec 2023 – Feb 2024'),
             alt: 'A selfie with two others in suits, in front of a wall of sponsors’ logos.'
         }),
         // Shae's notes (2026-11-27); box/copy.js PRINTS.stanford.
         stanford: Object.freeze({
-            prose: 'In 2024 I travelled to Stanford to pitch to panels of investors. I met so many interesting people in investment and engineering, and lots of Stanford students. It was one of the best trips I took during university.',
-            meta: null
+            prose: 'In 2024 I travelled to Stanford to compete in it’s International Invitational Hackathon organized by ASES. I met so many interesting people in investment and engineering, and lots of Stanford students. It was one of the best trips I took during university and got to meet SF legends like Mark Pincus.',
+            meta: meta('Stanford International Invitational Hackathon', 'March 2024'),
         }),
         // works/work.js inspireTomorrow; box/copy.js ITE.
         ite: Object.freeze({
-            prose: 'I never planned to work at a non-profit, but after meeting Phoebe, our CEO, I knew I had to help. Inspire Tomorrow breaks down the barriers that stop Australian students getting to university, especially the financial ones. As CTO I looked after almost everything technical, and my favourite project was our scholarship database. We started with no money and no team. By the time I left, we had funding from AWS, a team that included engineers, and Phoebe had made Forbes’ 30 Under 30.',
-            meta: meta('Chief technology officer', 'Feb – Dec 2024')
+            prose: 'I never planned to work at a non-profit but after meeting Phoebe, ITE’s CEO, I couldn’t turn down the chance. ITE supports students getting to university. As CTO I looked after everything technical. My favourite project was our scholarship database. We started with no money and no team but by the time I left we had funding from AWS, a team of engineers, and Phoebe had made Forbes’ 30 Under 30.',
+            meta: meta('ITE’s CTO', 'Feb – Dec 2024')
         }),
         // works/work.js nextGen; box/copy.js MEMOS (both clippings).
         memos: Object.freeze({
-            prose: 'At NextGen Ventures, I loved finding the people and ideas that everyone else had passed over, and if a deal got too popular, I usually lost interest. I led the firm’s first two investments, in Pura Link and Fluency. Since then, Pura Link has raised a round led by Peak XV, and Fluency is backed by Accel and DST Global.',
-            meta: meta('Investment principal', 'Jan 2024 – Jan 2025'),
+            prose: 'When I started my undergraduate degree my heart was set on working in finance. I very quickly moved into technology but along the way found a home at NextGen Ventures. I had loved my time at SafetyCulture and wanted to help more startups get off the ground. NextGen focused on student founders who otherwise would be looked over. I loved it. Especially finding founders that others rejected. I made the firms first two investments in Fluency and Puralink which are now backed by Accel and Seqouia.',
+            meta: meta('Investment Principal', 'Jan 2024 – Jan 2025'),
             alt: 'A group photo of seven, smiling and making hand signs, in front of an office window.'
         }),
         // Shae's notes (2026-11-27): Dalyell Scholars; teams for P vs NP and the triangulations, Shae
         // supervising Paging Dr. AI. Facts otherwise from works/academia.js and paper/copy.js PAPERS.
         research: Object.freeze({
-            prose: 'All of my research at university was part of the Dalyell Scholars program. I was on the team that reviewed the state of P vs NP. On another, I ran simulations that bounded the space of triangulations to within 94 per cent of theory. Paging Dr. AI was different: there, I supervised the team, looking at how AI should be used in medical education.',
-            meta: meta(null, '2022 – 2024'),
+            prose: 'Aside from my finance ambitions, I was focused on research at university. I initially had the intention of pursuing postgraduate studies and so began research within the mathematics department. I joined Prof. Alexander Fish to conduct a literature review on the state of the P vs NP problem. I then worked with Prof. Jonathan Spreer to produce a computational procedure to uniformally sample triangulations of an n-dimensional object. I then had the chance to lead a team of undergraduates researching the educational value of RAG chatbots within university courses. I had the chance to continue research with Prof. Fulcher’s Neural Dynamics group but I decided to finish my degree early to return to Apple.',
+            meta: meta("Undergraduate Research Assistant and Team Lead", '2022 – 2024'),
             alt: 'The research group: about thirty people, many making peace signs, under paper lanterns.'
         }),
         // bench/copy.js TAG_BACK, TAG_LINE; the parts are the ones in the photo (an AD8232 board and a
