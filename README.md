@@ -1,18 +1,3 @@
-# shaeantoine.io 🚀 
+# shae.world
 
-This repo is dedicated for my personal website. It's built using static HTML and published on Render. It's very much a work in progress. I expect to be periodically adding styling and content upgrades. 
-
-## Project Structure 📁 
-
-```bash
-shaeantoine.io
-├── static/         
-│   └── css/
-│       └── style.css/     
-├── about.html
-├── index.html    
-├── index.html
-├── render.yaml           
-└── README.md
-
-```
+This repo is dedicated for my personal website. I've gone through multiple iterations each of which have their own dedicated branch. The latest iteration which is in production is the line/ branch. Check out that branch for more details. 
