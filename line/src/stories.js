@@ -13,7 +13,8 @@
  * Deloitte, two photos side by side; Stanford; ITE; NextGen, a group photo then
  * the two memos), the research (the research group's photo; the papers
  * themselves were cut 2026-12-02), the hardware Shae built (the real
- * EEG board and phone, each with a sketch to play with), then the day job: Apple
+ * EEG board, with the visitor's own pulse, and the phone, with the log this
+ * page has kept of them), then the day job: Apple
  * (the offsite photo), and Shae's open-source work on MLX (Shae at work).
  * Photos supplied by Shae 2026-12-02: amazon, apple_first_day, apple_offsite,
  * nextgen, research_group, mlx_working. (The Apple card's padlock was cut the
@@ -25,11 +26,13 @@
  *   gallery {label, panels}     a sideways-scrolling row of images: {media, alt}
  *   prose {text}                the paragraph
  *   meta {text}                 the quiet line: role · dates
- *   scope {readout}             the EEG trace, driven by a finger
- *   phone {…}                   the phone, sketched, to unlock and open
+ *   pulse {}                    the visitor's heartbeat, read by their camera
+ *                               through a fingertip, drawn as the line (heart.js)
+ *   log {}                      what this page has logged of the visit, printing
+ *                               live (log.js)
  */
 
-import { LINE_COPY, ABOUT, PHOTO_DATES, ITE, MEMOS, READOUT, OS, PHONE_NOTE_TEXT, CONTACTS } from './copy.js';
+import { LINE_COPY, ABOUT, PHOTO_DATES, ITE, MEMOS, CONTACTS } from './copy.js';
 import { hashFor } from './routes.js';
 
 const WORDS = LINE_COPY.stories;
@@ -135,19 +138,15 @@ const RAW = [
         id: 'eeg',
         title: 'The EEG board',
         label: 'EEG',
-        // The board itself, then what it was, then the trace to play with.
-        blocks: [{ type: 'photo', media: 'eeg', alt: WORDS.eeg.alt }, ...words('eeg'), { type: 'scope', readout: READOUT }]
+        // The board itself, then what it was, then the visitor's own pulse, read by their camera (heart.js).
+        blocks: [{ type: 'photo', media: 'eeg', alt: WORDS.eeg.alt }, ...words('eeg'), { type: 'pulse' }]
     },
     {
         id: 'phone',
         title: 'The phone',
         label: 'phone',
-        // The phone itself, then what Shae built for it, then the sketch to play with.
-        blocks: [
-            { type: 'photo', media: 'pixel_lineage', alt: WORDS.phone.alt },
-            ...words('phone'),
-            { type: 'phone', label: LINE_COPY.phone.label, unlock: LINE_COPY.phone.unlock, home: LINE_COPY.phone.home, os: OS, note: PHONE_NOTE_TEXT }
-        ]
+        // The phone itself, then what Shae built for it, then what this page has logged of the visit (log.js).
+        blocks: [{ type: 'photo', media: 'pixel_lineage', alt: WORDS.phone.alt }, ...words('phone'), { type: 'log' }]
     },
     {
         id: 'apple',

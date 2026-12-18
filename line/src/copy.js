@@ -75,14 +75,16 @@ export const LINE_COPY = Object.freeze({
         // bench/copy.js TAG_BACK, TAG_LINE; the parts are the ones in the photo (an AD8232 board and a
         // Teensy on a breadboard); SCOPE_NOTE (the cursor becomes a finger).
         eeg: Object.freeze({
-            prose: 'At university I worked with physicists on an EEG project that predicted eye movement from brain signals. I thought I could rebuild it on my own, so I built this board: an AD8232 to pick up the signals from the electrodes, and a Teensy microcontroller to read them. Then I made it harder: the classifier had to run on the board itself. Drag your finger across the trace below, and it will stand in for your eyes.',
+            prose: 'At university I worked with physicists on an EEG project that predicted eye movement from brain signals. I thought I could rebuild it on my own, so I built this board: an AD8232 to pick up the signals from the electrodes, and a Teensy microcontroller to read them. Then I made it harder: the classifier had to run on the board itself. The red chip was made to read hearts, and so can your phone’s camera: cover it with a fingertip below, and watch the line.',
+            // DRAFT (2026-12-18): the last sentence, for the pulse (pulse.js).
             meta: null,
             alt: 'The board: a red AD8232 heart-monitor module and a green Teensy microcontroller on a white breadboard, with electrode leads and two sticky electrode pads beside it.'
         }),
         // bench/copy.js PHONE_NOTE_TEXT, PHONE_SCREEN_LINE, OS ("LineageOS · built by Shae",
         // "the idea, sketched — not a shipped feature"); the photo is Shae's phone.
         phone: Object.freeze({
-            prose: 'I wanted to rely on my phone less, so I built my own version of Android. I took LineageOS and extended it to collect my own data at the kernel, then sketched an assistant that holds everything until I’m ready for it: the dumb-phone movement, plus AI. Above is the phone I built it for. I still believe in the idea, and you can try the sketch below.',
+            prose: 'I wanted to rely on my phone less, so I built my own version of Android. I took LineageOS and extended it to collect my own data at the kernel, then sketched an assistant that holds everything until I’m ready for it: the dumb-phone movement, plus AI. Above is the phone I built it for. I still believe in the idea. This site has been keeping the same kind of log of you.',
+            // DRAFT (2026-12-18): the last sentence, for the log (log.js).
             meta: null,
             alt: 'Shae’s phone in their hand, the lock screen showing 10:08, with a line of colour down each edge of the cracked screen.'
         }),
@@ -104,11 +106,52 @@ export const LINE_COPY = Object.freeze({
         })
     }),
 
-    /** The phone, sketched (its own words are the bench's OS copy). */
-    phone: Object.freeze({
-        unlock: 'tap to unlock',
-        home: 'home',
-        label: 'Shae’s phone, sketched'
+    /**
+     * DRAFT (2026-12-18). The pulse, on the EEG card (pulse.js, heart.js): the visitor's own
+     * heartbeat, read by their camera through a fingertip, drawn as the line.
+     */
+    pulse: Object.freeze({
+        start: 'read my pulse',
+        label: 'Your pulse, read by your camera through a fingertip and drawn as a line',
+        privacy: 'uses your camera; nothing is recorded or sent',
+        starting: 'starting the camera…',
+        cover: 'cover your camera with a fingertip, gently (on a phone, the one on the back)',
+        hold: 'hold still…',
+        finding: 'that’s you. finding the rhythm…',
+        unit: 'beats a minute',
+        result: (bpm) => `That was your heart, at ${bpm} beats a minute, read through your skin by a camera. My board read a brain the same way.`,
+        lost: 'lost it: the camera needs your fingertip, still and gently pressed',
+        unavailable: 'there’s no camera to use here, so there’s nothing to read',
+        stop: 'stop',
+        again: 'again'
+    }),
+
+    /**
+     * DRAFT (2026-12-18). The log, on the phone card (log.js): what this page saw of the visit, printed
+     * like a system log. Set in the system's monospace, not Shae Hand: it's the machine talking.
+     * Kept in the page only.
+     */
+    log: Object.freeze({
+        label: 'What this page has logged of your visit',
+        arrived: (day, time) => `arrived: ${day}, ${time}`,
+        screen: (w, h, touch, dark) => `screen: ${w} x ${h}, ${touch ? 'touch' : 'pointer'}, ${dark ? 'dark' : 'light'} mode`,
+        language: (lang) => `language: ${lang}`,
+        firstScroll: (s) => `first scroll after ${s} s`,
+        read: (label, wpm) => `read: ${label} (about ${wpm} words a minute)`,
+        lingered: (label, s) => `stayed on: ${label} (${s} s)`,
+        skimmed: (label, s) => `skimmed: ${label} (${s} s)`,
+        back: (label) => `back to: ${label}`,
+        swiped: (label) => `swiped through: ${label} photos`,
+        left: 'left the page',
+        returned: (s) => `came back after ${s} s`,
+        turned: (sideways) => `turned the phone ${sideways ? 'sideways' : 'upright'}`,
+        copied: (text) => `copied: “${text}”`,
+        pulse: (bpm) => `lent me a pulse: ${bpm} beats a minute`,
+        reached: (label) => `reached: ${label}`,
+        now: 'reading this line',
+        earlier: (n) => `… ${n} earlier lines`,
+        kept: 'this log stays on your device: nothing is sent',
+        mine: 'my phone kept a log like this about me.'
     }),
 
     /** The final screen: the stories along a thread under the portrait. */
@@ -147,52 +190,6 @@ export const ITE = Object.freeze({
 export const MEMOS = Object.freeze({
     puralink: Object.freeze({ typed: 'PURA LINK. NextGen Ventures Investment Memorandum. Shae McKenna. November 10th, 2024.' }),
     fluency: Object.freeze({ typed: 'Fluency. NextGen Ventures Investment Memorandum. Shae McKenna. December 10th, 2024.' })
-});
-
-/** The classifier's readout on the EEG trace. */
-export const READOUT = Object.freeze({ left: 'LEFT', right: 'RIGHT', none: '—' });
-
-/** Shae's note beside the phone. */
-export const PHONE_NOTE_TEXT = 'The dumb-phone movement, plus AI: a way to rely on my phone less. I still believe in that.';
-
-/**
- * The phone's OS (phone.js): Shae's idea — "the dumb-phone movement, plus
- * AI" on "LineageOS, extended to collect my own data at the kernel" —
- * sketched as screens. Everything below is UI labels and the sketch's
- * placeholder content: generic, no facts, and each sketch says it is one
- * ("an illustrative day", "the idea, sketched — not a shipped feature").
- */
-export const OS = Object.freeze({
-    apps: Object.freeze({ log: 'log', assistant: 'assistant', camera: 'camera', notes: 'notes', about: 'about' }),
-    log: Object.freeze({
-        heading: 'what the kernel saw today',
-        pickups: 'pickups',
-        opens: 'app opens',
-        now: 'now',
-        total: (n) => `picked up ${n} time${n === 1 ? '' : 's'}`,
-        opened: (n) => `${n} app open${n === 1 ? '' : 's'}`,
-        illustrative: 'an illustrative day'
-    }),
-    assistant: Object.freeze({
-        heldUntil: (label) => `held until ${label}`,
-        calm: 'nothing urgent',
-        // The held sources and, let through, what they were holding. Generic.
-        sources: Object.freeze([
-            Object.freeze({ name: 'messages', count: 3, detail: '3 messages, 2 conversations' }),
-            Object.freeze({ name: 'email', count: 7, detail: '7 new, none flagged' }),
-            Object.freeze({ name: 'news', count: 12, detail: '12 headlines' }),
-            Object.freeze({ name: 'calendar', count: 1, detail: '1 reminder, for tomorrow' })
-        ]),
-        release: 'let them through',
-        hold: 'hold them again',
-        sketch: 'the idea, sketched — not a shipped feature'
-    }),
-    camera: Object.freeze({ roll: 'camera roll' }),
-    about: Object.freeze({
-        name: 'LineageOS · built by Shae',
-        line: 'extended to collect my own data at the kernel',
-        logging: (on) => `kernel logging: ${on ? 'on' : 'off'}`
-    })
 });
 
 /** How to reach Shae: [label, value, link]. */

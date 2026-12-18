@@ -3,8 +3,9 @@
  *
  * Real text, real images — the stories are the page, readable without the
  * canvas behind them (and by a screen reader, which never sees the canvas at
- * all). A card is what you can see (a photo, a sideways row of them, or the
- * thing to play with), one paragraph of plain sentences, and a quiet role ·
+ * all). A card is what you can see (a photo, or a sideways row of them), one
+ * paragraph of plain sentences, the hardware's demo (the visitor's pulse as
+ * the line, heart.js; the log of their visit, log.js), and a quiet role ·
  * date line — one face (Shae Hand), one colour. Sizes come with every image so
  * the page never reflows as photos load (see media.js).
  *
@@ -15,9 +16,9 @@
 
 import { rng } from './rng.js';
 import { MEDIA, mediaUrl } from './media.js';
-import { SKETCH_HEIGHT } from './sketches.js';
-import { createPhone } from './phone.js';
 import { el } from './dom.js';
+import { createHeart } from './heart.js';
+import { createLogStrip } from './log.js';
 
 function image(name, alt) {
     const [width, height] = MEDIA[name] ?? [];
@@ -32,12 +33,16 @@ const orientation = (name) => {
 };
 
 /**
- * @returns {{ element: HTMLElement, sketches: Array<{ canvas: HTMLCanvasElement, block: object }>, nameEnd?: HTMLElement, name?: HTMLElement }}
+ * @param {object} story
+ * @param {{ log?: object, reduced?: boolean, onPulse?: (bpm: number) => void }} [context]
+ *   what the hardware's demos need: the visit's log (log.js), and where a pulse goes (to it)
+ * @returns {{ element: HTMLElement, nameEnd?: HTMLElement, name?: HTMLElement }}
  */
-export function renderStory(story) {
+export function renderStory(story, context = {}) {
     if (story.kind === 'hello') return renderHello(story);
     const random = rng(`line:${story.id}`);
-    const sketches = [];
+    const blocks = story.blocks;
+    const state = { random, story, context };
     const element = el('article', {
         class: `line-card line-card--${story.id}`,
         id: `story-${story.id}`,
@@ -46,8 +51,8 @@ export function renderStory(story) {
         tabindex: '-1' // so the trail's "go back" can move focus here (main.js follow)
     },
     el('h2', { class: 'line-sr-only', id: `story-${story.id}-title` }, story.title),
-    ...story.blocks.map((block) => renderBlock(block, { random, sketches, story })));
-    return { element, sketches };
+    ...blocks.map((block) => renderBlock(block, state)));
+    return { element };
 }
 
 /** The first screen: Shae's name, the line coming out of its last letter (main.js draws the line). */
@@ -58,10 +63,11 @@ function renderHello(story) {
     const element = el('section', { class: 'line-hello', id: `story-${story.id}`, dataset: { story: story.id }, tabindex: '-1' },
         name,
         ...story.blocks.map((block) => el('p', { class: 'line-sr-only' }, block.text)));
-    return { element, sketches: [], name, nameEnd };
+    return { element, name, nameEnd };
 }
 
-function renderBlock(block, { random, sketches, story }) {
+function renderBlock(block, state) {
+    const { random, context } = state;
     switch (block.type) {
         case 'photo':
             return el('figure', { class: `line-photo ${orientation(block.media)}`, style: { '--tilt': tilt(random, 1.4) } },
@@ -76,14 +82,10 @@ function renderBlock(block, { random, sketches, story }) {
             return el('p', { class: 'line-prose' }, block.text);
         case 'meta':
             return el('p', { class: 'line-meta' }, block.text);
-        case 'scope': {
-            // A CSS height up front: the layout mustn't move when sketches.js sizes the bitmap.
-            const canvas = el('canvas', { class: 'line-sketch-canvas is-eeg', 'aria-hidden': 'true', style: { height: `${SKETCH_HEIGHT.eeg}px` } });
-            sketches.push({ canvas, block: { ...block, name: 'eeg' } });
-            return el('figure', { class: 'line-sketch is-eeg' }, canvas);
-        }
-        case 'phone':
-            return createPhone(block).element;
+        case 'pulse':
+            return createHeart({ onPulse: context.onPulse }).element;
+        case 'log':
+            return context.log ? createLogStrip(context.log, { reduced: context.reduced }).element : null;
         default:
             console.warn(`[line] ${story.id}: no way to draw a "${block.type}" block.`);
             return null;

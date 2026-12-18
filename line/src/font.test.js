@@ -4,7 +4,6 @@ import { inflateSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { STORIES } from './stories.js';
 import { LINE_COPY } from './copy.js';
-import { OS, PHONE_NOTE_TEXT } from './copy.js';
 
 /**
  * The phone site is set in one face, Shae Hand, which has only the characters
@@ -62,9 +61,8 @@ function shown() {
         else if (value && typeof value === 'object') Object.entries(value).forEach(([k, v]) => walk(v, k));
     };
     walk(STORIES.map((story) => ({ label: story.label, title: story.kind === 'hello' ? story.title : null, blocks: story.blocks.filter((b) => b.type !== 'prose' || story.kind !== 'hello') })));
-    walk(LINE_COPY);
-    walk(OS);
-    walk(PHONE_NOTE_TEXT);
+    // The log is set in the system's monospace (log.js), not Shae Hand.
+    walk(Object.fromEntries(Object.entries(LINE_COPY).filter(([key]) => key !== 'log')));
     walk(['email', 'linkedin', 'github', 'go back →', '00', '24', '0123456789:', 'Mon Tue Wed Thu Fri Sat Sun', 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec']);
     return out;
 }

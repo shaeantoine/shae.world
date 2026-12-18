@@ -98,8 +98,8 @@ describe('stories', () => {
     it('shows the hardware Shae built, not just a sketch of it', () => {
         expect(storyById('eeg').blocks[0], 'the real board first').toMatchObject({ type: 'photo', media: 'eeg' });
         expect(storyById('phone').blocks[0], 'the real phone first').toMatchObject({ type: 'photo', media: 'pixel_lineage' });
-        expect(storyById('eeg').blocks.at(-1).type, 'then the trace to play with').toBe('scope');
-        expect(storyById('phone').blocks.at(-1).type, 'then the sketch to play with').toBe('phone');
+        expect(storyById('eeg').blocks.at(-1), 'then the visitor\'s own pulse').toEqual({ type: 'pulse' });
+        expect(storyById('phone').blocks.at(-1), 'then the log of the visit').toEqual({ type: 'log' });
         for (const id of ['eeg', 'phone']) expect(storyById(id).blocks.find((b) => b.type === 'prose').text, `${id}: says it was built`).toMatch(/\bI built\b/);
     });
 

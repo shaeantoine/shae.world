@@ -18,7 +18,8 @@
  *   - the pull-back, and the journey too where Safari can't run the camera: the
  *     fixed canvas, redrawn every frame (render.js).
  * This file builds the page, measures it, and on every scroll draws that
- * frame. It also keeps the address bar on the story being read (the old
+ * frame, and logs the visit (log.js: the phone card prints it; the EEG card's
+ * pulse, heart.js, goes into it too). It also keeps the address bar on the story being read (the old
  * desk's routes, so links shared before still work), and builds the final screen:
  * the portrait, the stories along a thread under it (tap one to light up its
  * stretch of the line, then "go back" to it), and the contact links.
@@ -36,7 +37,7 @@ import { createLineRenderer } from './render.js';
 import { cameraTrack, cameraCss, canRunCamera, createLineWorld } from './world.js';
 import { STORIES, ENDING, storyIndex } from './stories.js';
 import { renderStory } from './cards.js';
-import { createSketch } from './sketches.js';
+import { createLog } from './log.js';
 import { el, svg } from './dom.js';
 import { resolveHash, hashFor } from './routes.js';
 import { LINE_COPY } from './copy.js';
@@ -69,7 +70,27 @@ const OPENING_MARGIN = 60;
 const world = el('div', { class: 'line-world', 'aria-hidden': 'true' });
 const cameraStyle = el('style', { id: 'line-camera' });
 
-const rendered = STORIES.map((story) => renderStory(story));
+/**
+ * The visit, logged (log.js): the phone card prints it. It stays in this page: nothing else ever
+ * sees it. Each story is timed against its paragraph's words; reaching the phone is noted.
+ */
+const coarse = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+const log = createLog({
+    now: () => performance.now(),
+    stories: STORIES.map((story) => ({
+        label: story.label,
+        words: story.kind === 'hello' ? 0 : story.blocks.filter((b) => b.type === 'prose').reduce((n, b) => n + b.text.split(/\s+/).length, 0),
+        mark: story.id === 'phone'
+    })),
+    env: {
+        width: root.clientWidth,
+        height: window.innerHeight,
+        touch: coarse,
+        dark: Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches),
+        language: navigator.language || ''
+    }
+});
+const rendered = STORIES.map((story) => renderStory(story, { log, reduced, onPulse: (bpm) => log.pulse(bpm) }));
 const cardElements = rendered.map((r) => r.element);
 /** The name on the first screen, and the empty marker just after its last letter. */
 const { name: nameElement, nameEnd } = rendered[0];
@@ -113,6 +134,22 @@ const main = el('main', { class: 'line-main', id: 'line-main' },
 document.body.prepend(canvas, world, main);
 document.head.append(cameraStyle);
 
+// What else the log notes: leaving the page and coming back, swiping a row of photos, copying,
+// turning the phone.
+document.addEventListener('visibilitychange', () => (document.hidden ? log.hidden() : log.visible()));
+rendered.forEach(({ element }, index) => {
+    for (const row of element.querySelectorAll('.line-gallery')) {
+        row.addEventListener('scroll', () => { if (row.scrollLeft > 24) log.swiped(index); }, { passive: true });
+    }
+});
+document.addEventListener('copy', () => log.copied(String(window.getSelection?.() ?? '')));
+let sideways = window.innerWidth > window.innerHeight;
+window.addEventListener('resize', () => {
+    const now = window.innerWidth > window.innerHeight;
+    if (coarse && now !== sideways) log.turned(now);
+    sideways = now;
+});
+
 // ---------------------------------------------------------------------------
 // The line
 // ---------------------------------------------------------------------------
@@ -136,7 +173,6 @@ try {
 
 let chor = null;
 let measured = null;
-let sketches = [];
 let canvasSize = { w: 0, h: 0 };
 /** Whether the opening canvas holds the opening (it doesn't before layout, or without a 2D context). */
 let openingReady = false;
@@ -236,7 +272,6 @@ function rebuild() {
         renderer.resize(w, h);
         canvasSize = { w, h };
     }
-    if (widthChanged) for (const sketch of sketches) sketch.controller.resize();
     paintOpening();
     paintWorld();
     drawTrailLine();
@@ -347,18 +382,9 @@ function draw() {
         renderer?.clear();
         lineDrawn = false;
     }
-    drawSketches();
+    log.story(frame.story);
+    if (y > 0) log.scrolled();
     syncAddress(frame.story);
-}
-
-function drawSketches() {
-    const height = root.clientHeight;
-    for (const { canvas: sketchCanvas, controller } of sketches) {
-        const rect = sketchCanvas.getBoundingClientRect();
-        if (rect.bottom < -80 || rect.top > height + 80) continue;
-        // From its top entering the lower part of the screen to its top reaching the upper third.
-        controller.draw((height * 0.9 - rect.top) / (height * 0.55));
-    }
 }
 
 const urlFor = (hash) => hash || `${window.location.pathname}${window.location.search}`;
@@ -501,19 +527,6 @@ function hideVeil() {
 
 async function start() {
     await fontsLoaded();
-    rebuild();
-
-    sketches = rendered.flatMap((r) => r.sketches).map(({ canvas: sketchCanvas, block }) => {
-        try {
-            return { canvas: sketchCanvas, controller: createSketch(sketchCanvas, block) };
-        } catch (error) {
-            console.error(`[line] The ${block.name} drawing failed; its card shows without it.`, error);
-            return null;
-        }
-    }).filter(Boolean);
-
-    // Measure again now the drawings exist (their canvases have CSS heights, so this should be a
-    // no-op — but a deep link must jump with the layout as it is, not as it was).
     rebuild();
 
     // Open where the address says (an old desk link, a reload, a shared story).

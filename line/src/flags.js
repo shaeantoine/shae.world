@@ -12,3 +12,4 @@ const truthy = (value) => value !== null && value !== '0' && value !== 'false';
 /** The visitor asked for less motion (and did not override it with ?motion=1). */
 export const reducedMotion = !truthy(params.get('motion'))
     && Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
